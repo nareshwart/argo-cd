@@ -1,27 +1,4 @@
-# Argo CD Learning Path
 
-A hands-on, module-by-module guide to learning Argo CD — GitOps continuous delivery for Kubernetes.
-
-## Repository Structure
-
-Follow the modules in order:
-
-| # | Module | Description |
-|---|--------|-------------|
-| 00 | [Pre-requisites](00-pre-req/README.md) | Kubernetes fundamentals required before starting |
-| 01 | [Install](01-install/README.md) | Install Argo CD, [CLI commands](01-install/argocd-cli.md), expose the UI, and log in |
-| 02 | [Architecture](02-architecture/README.md) | High-level architecture, plus a [components deep-dive](02-architecture/components.md) |
-| 03 | [Repositories](03-repos/README.md) | Registering public/private Git & Helm repositories, credential templates |
-| 04 | [Applications](04-applications/README.md) | `Application` concepts, with examples for [Helm](04-applications/helm/README.md), [Kustomize](04-applications/kustomization/README.md), [Jsonnet](04-applications/jsonnet/README.md), and a [directory of YAML files](04-applications/directory-of-files/README.md) |
-| 05 | [App of Apps](05-app-of-apps/README.md) | Managing many Argo CD applications from one root app (directory-based & Helm-based) |
-| 06 | [Deployment Clusters](06-deployment-clusters/README.md) | Deploying applications to local & [remote Kubernetes clusters](06-deployment-clusters/add-remote-cluster.md) |
-| 07 | [Projects](07-projects/README.md) | `AppProject` multi-tenancy, segregation benefits, restriction examples, and a [hands-on lab](07-projects/lab.md) |
-
-> Diagrams referenced across modules live in [img/](img/).
-
-Additionally, [training/](training/lab-02-repos-applications.md) contains hands-on lab documents for an instructor-led Argo CD training session.
-
----
 
 # What is Argo CD & Why Is It Used
 
@@ -59,7 +36,7 @@ Argo CD is a **declarative, GitOps continuous delivery tool for Kubernetes**. It
 | Managing many clusters/apps is unstructured | `AppProject` for multi-tenancy/RBAC; "App of Apps"/ApplicationSets for scaling to hundreds of apps/clusters |
 | Rollbacks are manual and slow | One-click rollback to any previous Git-tracked revision |
 
-## Key Argo CD Concepts (preview — detailed later)
+## Key Argo CD Concepts 
 
 - **Application**: CRD describing *what* to deploy (Git repo, path, target revision) and *where* (destination cluster/namespace).
 - **AppProject**: Logical grouping of Applications with RBAC boundaries (which repos, clusters, resource kinds are allowed).
