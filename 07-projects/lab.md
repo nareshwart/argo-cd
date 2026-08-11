@@ -41,7 +41,7 @@ Only `https://github.com/mabusaa/argocd-example-apps.git` is permitted. Test it:
 kubectl apply -f 07-projects/examples/payments-api-bad-repo.yaml   # edit spec.project to specific-src-repo-prj first
 argocd app get payments-api-bad-repo
 ```
-Expected: a permission error — the repo isn't in `specific-src-repo-prj`'s `sourceRepos`.
+Expected: a permission error. Since `specific-src-repo-prj` also only allows the `ns-1` destination namespace, and `payments-api-bad-repo` targets `payments-dev`, Argo CD may report the destination violation, the repo violation, or both — either way the app is rejected. To isolate just the repo check, also edit `spec.destination.namespace` to `ns-1` before applying.
 
 ## Part 3 — Restrict destinations
 
@@ -55,7 +55,7 @@ Only `https://kubernetes.default.svc` / `ns-1` is permitted. Test it:
 kubectl apply -f 07-projects/examples/payments-api-bad-namespace.yaml   # edit spec.project to specific-dest-prj first
 argocd app get payments-api-bad-namespace
 ```
-Expected: a permission error — `kube-system` isn't an allowed destination namespace.
+Expected: a permission error — `kube-system` isn't an allowed destination namespace. (This app's repo is already this repo's own URL, which `specific-dest-prj` allows via `sourceRepos: '*'`, so this cleanly isolates the destination check.)
 
 ## Part 4 — Restrict resource kinds
 

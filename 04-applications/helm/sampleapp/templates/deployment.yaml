@@ -18,5 +18,7 @@ spec:
         ports:
         - containerPort: 8080
         resources:
+          requests:
+            cpu: 25m
           limits: 
             cpu: 50m
