@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payments-api-bad-repo
+  namespace: argocd
+spec:
+  project: team-payments
+  source:
+    repoURL: https://github.com/some-other-org/unapproved-repo.git   # not in team-payments.sourceRepos -> should be rejected
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments-dev

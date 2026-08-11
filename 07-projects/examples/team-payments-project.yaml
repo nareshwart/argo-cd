@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-payments
+  namespace: argocd
+spec:
+  description: Project for the Payments team — restricted repos, destinations & resources
+  sourceRepos:
+    - https://github.com/nareshwart/argo-cd.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: 'payments-*'
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+  namespaceResourceBlacklist:
+    - group: ''
+      kind: ResourceQuota
+    - group: ''
+      kind: LimitRange
+  roles:
+    - name: read-only
+      description: Read-only access to payments apps
+      policies:
+        - p, proj:team-payments:read-only, applications, get, team-payments/*, allow
+      groups:
+        - my-org:payments-viewers
+    - name: deployer
+      description: Can sync/deploy payments apps
+      policies:
+        - p, proj:team-payments:deployer, applications, sync, team-payments/*, allow
+        - p, proj:team-payments:deployer, applications, get, team-payments/*, allow
+      groups:
+        - my-org:payments-deployers

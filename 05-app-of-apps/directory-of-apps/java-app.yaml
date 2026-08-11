@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: 
+  name: java-app
+  namespace: argocd
+  finalizers:
+    #- resources-finalizer.argocd.argoproj.io
+    - resources-finalizer.argocd.argoproj.io/background
+spec:
+  project: default
+  destination: 
+    namespace: default
+    server: "https://kubernetes.default.svc"
+  source: 
+    path: 04-applications/directory-of-files/java-app
+    repoURL: "https://github.com/nareshwart/argo-cd.git"
+    targetRevision: main
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

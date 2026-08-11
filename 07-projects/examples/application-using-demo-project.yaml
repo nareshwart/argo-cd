@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook
+  namespace: argocd
+spec:
+  destination:
+    namespace: guestbook
+    server: "https://kubernetes.default.svc"
+  project: teama
+  source:
+   path: helm-sampleapp
+   repoURL: "https://github.com/nareshwart/argo-cd.git"
+   targetRevision: HEAD
